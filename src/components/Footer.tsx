@@ -6,7 +6,12 @@ import {
 import { COOPERATIVE_INFO } from '../data/mockData';
 import { KopdeskelLogo } from './KopdeskelLogo';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenAdminModal?: () => void;
+  onOpenWhatsAppModal?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenAdminModal, onOpenWhatsAppModal }) => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -113,10 +118,18 @@ export const Footer: React.FC = () => {
         {/* Bottom Copyright & Accreditation */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Koperasi Desa/Kelurahan Merah Putih Derwati. Hak Cipta Dilindungi Undang-Undang.</p>
-          <div className="flex items-center space-x-4">
-            <a href="#tentang" className="hover:underline">Legalitas</a>
+          <div className="flex items-center space-x-3">
+            {onOpenWhatsAppModal && (
+              <button onClick={onOpenWhatsAppModal} className="text-emerald-400 hover:underline font-bold flex items-center gap-1">
+                <Phone className="w-3 h-3" /> WhatsApp Official
+              </button>
+            )}
             <span>•</span>
-            <a href="#kontak" className="hover:underline">Privasi & Syarat</a>
+            {onOpenAdminModal && (
+              <button onClick={onOpenAdminModal} className="hover:underline flex items-center gap-1 text-slate-400 hover:text-white">
+                <ShieldCheck className="w-3 h-3 text-red-500" /> Portal Admin
+              </button>
+            )}
             <span>•</span>
             <span className="text-emerald-500 font-semibold">Derwati Rancasari Bandung</span>
           </div>

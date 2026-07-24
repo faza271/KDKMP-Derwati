@@ -5,7 +5,11 @@ import {
 } from 'lucide-react';
 import { COOPERATIVE_INFO, PRODUCTS, FAQS } from '../data/mockData';
 
-export const FloatingControls: React.FC = () => {
+interface FloatingControlsProps {
+  onOpenWhatsAppModal?: () => void;
+}
+
+export const FloatingControls: React.FC<FloatingControlsProps> = ({ onOpenWhatsAppModal }) => {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [aiChatOpen, setAiChatOpen] = useState(false);
   const [chatMessages, setChatMessages] = useState<Array<{ sender: 'bot' | 'user'; text: string }>>([
@@ -95,15 +99,25 @@ export const FloatingControls: React.FC = () => {
         </button>
 
         {/* Floating WhatsApp Direct Chat Button */}
-        <a
-          href={`https://wa.me/${COOPERATIVE_INFO.whatsapp}?text=${encodeURIComponent('Halo Pengurus Koperasi Merah Putih Derwati, saya ingin bertanya seputar layanan Koperasi.')}`}
-          target="_blank"
-          rel="noreferrer"
-          className="w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xl flex items-center justify-center hover:scale-105 transition-all"
-          title="Chat WhatsApp Koperasi"
-        >
-          <MessageCircle className="w-7 h-7" />
-        </a>
+        {onOpenWhatsAppModal ? (
+          <button
+            onClick={onOpenWhatsAppModal}
+            className="w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xl flex items-center justify-center hover:scale-105 transition-all"
+            title="Daftar Kontak WhatsApp Koperasi"
+          >
+            <MessageCircle className="w-7 h-7" />
+          </button>
+        ) : (
+          <a
+            href={`https://wa.me/${COOPERATIVE_INFO.whatsapp}?text=${encodeURIComponent('Halo Pengurus Koperasi Merah Putih Derwati, saya ingin bertanya seputar layanan Koperasi.')}`}
+            target="_blank"
+            rel="noreferrer"
+            className="w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xl flex items-center justify-center hover:scale-105 transition-all"
+            title="Chat WhatsApp Koperasi"
+          >
+            <MessageCircle className="w-7 h-7" />
+          </a>
+        )}
 
       </div>
 

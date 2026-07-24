@@ -24,6 +24,7 @@ interface ModalsProps {
   registerModalOpen: boolean;
   onCloseRegisterModal: () => void;
   onAddToCart: (product: Product) => void;
+  onNewMemberSubmission?: (submission: { fullName: string; nik: string; phone: string; address: string; rw: string; occupation: string }) => void;
 }
 
 export const Modals: React.FC<ModalsProps> = ({
@@ -42,7 +43,8 @@ export const Modals: React.FC<ModalsProps> = ({
   onCloseSearch,
   registerModalOpen,
   onCloseRegisterModal,
-  onAddToCart
+  onAddToCart,
+  onNewMemberSubmission
 }) => {
   // Local Search state
   const [globalQuery, setGlobalQuery] = useState('');
@@ -77,6 +79,16 @@ export const Modals: React.FC<ModalsProps> = ({
 
   const handleRegisterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (onNewMemberSubmission) {
+      onNewMemberSubmission({
+        fullName: regData.fullName,
+        nik: regData.nik,
+        phone: regData.phone,
+        address: regData.address,
+        rw: regData.rw,
+        occupation: regData.occupation
+      });
+    }
     setRegSubmitted(true);
     setTimeout(() => {
       const text = `Halo Pengurus Koperasi Merah Putih Derwati,\nSaya mendaftar sebagai ANGGOTA BARU:\n- Nama: ${regData.fullName}\n- NIK: ${regData.nik}\n- Alamat: ${regData.address} (${regData.rw})\n- No HP: ${regData.phone}\n- Pekerjaan: ${regData.occupation}\n\nMohon instruksi selanjutnya untuk pembayaran Simpanan Pokok & Wajib.`;

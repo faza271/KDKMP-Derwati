@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
 import { 
   MapPin, Phone, Mail, Clock, Send, MessageSquare, 
-  CheckCircle2, Globe, Facebook, Instagram, Youtube 
+  CheckCircle2, Globe, Facebook, Instagram, Youtube, ExternalLink 
 } from 'lucide-react';
 import { COOPERATIVE_INFO } from '../data/mockData';
+import { WhatsAppContact } from '../types';
 
-export const KontakSection: React.FC = () => {
+interface KontakSectionProps {
+  whatsappContacts?: WhatsAppContact[];
+  onNewMessageSubmission?: (msg: { name: string; phone: string; subject: string; message: string; submittedAt: string }) => void;
+}
+
+export const KontakSection: React.FC<KontakSectionProps> = ({ 
+  whatsappContacts = [],
+  onNewMessageSubmission 
+}) => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -16,6 +25,15 @@ export const KontakSection: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (onNewMessageSubmission) {
+      onNewMessageSubmission({
+        name: formData.name,
+        phone: formData.phone,
+        subject: formData.subject,
+        message: formData.message,
+        submittedAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      });
+    }
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
@@ -117,6 +135,48 @@ export const KontakSection: React.FC = () => {
               </div>
 
             </div>
+
+            {/* Direct WhatsApp Contact Persons Card */}
+            {whatsappContacts && whatsappContacts.length > 0 && (
+              <div className="bg-gradient-to-br from-emerald-900 to-slate-900 rounded-3xl p-6 text-white border border-emerald-800 shadow-lg space-y-4">
+                <div className="flex items-center justify-between border-b border-emerald-800 pb-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold">
+                      <MessageSquare className="w-4 h-4 fill-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-extrabold text-sm text-white">Contact Person WhatsApp</h4>
+                      <p className="text-[10px] text-emerald-300">Hubungi langsung via aplikasi WhatsApp</p>
+                    </div>
+                  </div>
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                </div>
+
+                <div className="space-y-2.5">
+                  {whatsappContacts.map((contact) => (
+                    <a
+                      key={contact.id}
+                      href={`https://wa.me/${contact.waNumber}?text=${encodeURIComponent(contact.defaultMessage)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-3 bg-white/10 hover:bg-white/20 rounded-2xl border border-white/10 flex items-center justify-between gap-3 transition group"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-white group-hover:text-emerald-300 transition truncate">
+                          {contact.name}
+                        </p>
+                        <p className="text-[10px] text-emerald-200 truncate">{contact.role}</p>
+                      </div>
+
+                      <span className="bg-emerald-500 text-emerald-950 font-black text-[10px] px-2.5 py-1 rounded-xl flex items-center gap-1 shrink-0 group-hover:bg-emerald-400 transition">
+                        <span>Chat WA</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
 
           </div>
 

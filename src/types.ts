@@ -79,3 +79,36 @@ export interface CartItem {
   product: Product;
   quantity: number;
 }
+
+export interface WhatsAppContact {
+  id: string;
+  name: string;
+  role: string;
+  phone: string; // e.g. "081234567890" or "+62 812-3456-7890"
+  waNumber: string; // e.g. "6281234567890"
+  availableHours: string;
+  avatar?: string;
+  defaultMessage: string;
+}
+
+export interface MemberSubmission {
+  id: string;
+  fullName: string;
+  nik: string;
+  address: string;
+  rw: string;
+  phone: string;
+  occupation: string;
+  submittedAt: string;
+  status: 'Pending' | 'Disetujui' | 'Ditolak' | 'Menunggu';
+}
+
+export interface MessageSubmission {
+  id: string;
+  name: string;
+  phone: string;
+  subject: string;
+  message: string;
+  submittedAt: string;
+  status?: 'Baru' | 'Dibalas' | 'Selesai';
+}

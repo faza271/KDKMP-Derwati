@@ -1,4 +1,47 @@
-import { Product, Article, PotentialItem, GalleryItem, Testimonial, FAQItem, TeamMember } from '../types';
+import { Product, Article, PotentialItem, GalleryItem, Testimonial, FAQItem, TeamMember, WhatsAppContact } from '../types';
+
+export const WHATSAPP_CONTACTS: WhatsAppContact[] = [
+  {
+    id: "wa-1",
+    name: "Sekretariat & Keanggotaan",
+    role: "Pendaftaran Anggota Baru & Informasi Umum",
+    phone: "0812-3456-7890",
+    waNumber: "6281234567890",
+    availableHours: "Senin - Sabtu: 08.00 - 16.30 WIB",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200",
+    defaultMessage: "Halo Sekretariat KDKMP Derwati, saya ingin bertanya seputar pendaftaran anggota baru..."
+  },
+  {
+    id: "wa-2",
+    name: "Divisi Pemberdayaan UMKM",
+    role: "Pendaftaran Produk & Pelatihan Usaha",
+    phone: "0813-9876-5432",
+    waNumber: "6281398765432",
+    availableHours: "Senin - Jumat: 08.00 - 16.00 WIB",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
+    defaultMessage: "Halo Divisi UMKM KDKMP Derwati, saya pelaku UMKM Derwati ingin mendaftarkan produk usaha saya..."
+  },
+  {
+    id: "wa-3",
+    name: "Divisi Simpan Pinjam Syariah",
+    role: "Konsultasi Permodalan & Pembiayaan",
+    phone: "0819-2233-4455",
+    waNumber: "6281922334455",
+    availableHours: "Senin - Jumat: 08.30 - 15.30 WIB",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200",
+    defaultMessage: "Halo Divisi Simpan Pinjam KDKMP Derwati, saya mau konsultasi permodalan usaha..."
+  },
+  {
+    id: "wa-4",
+    name: "Layanan Sembako & Tani",
+    role: "Pemesanan Beras, Sembako & Hasil Panen",
+    phone: "0821-5566-7788",
+    waNumber: "6282155667788",
+    availableHours: "Setiap Hari: 07.00 - 17.00 WIB",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200",
+    defaultMessage: "Halo Layanan Sembako KDKMP Derwati, saya mau pesan sembako / hasil tani..."
+  }
+];
 
 export const COOPERATIVE_INFO = {
   name: "Koperasi Desa/Kelurahan Merah Putih Derwati",
@@ -425,5 +468,51 @@ export const FAQS: FAQItem[] = [
     category: "Legalitas",
     question: "Apakah Koperasi Merah Putih Derwati memiliki izin resmi?",
     answer: "Tentu saja. Koperasi terdaftar resmi di Kementerian Hukum dan HAM RI (No. AHU-0012485.AH.01.26.TAHUN 2023) dan memiliki Nomor Induk Koperasi (NIK) terverifikasi Kementerian Koperasi & UMKM."
+  }
+];
+
+export const MEMBER_SUBMISSIONS: import('../types').MemberSubmission[] = [
+  {
+    id: "sub-101",
+    fullName: "Ahmad Subagja",
+    nik: "3273181203890002",
+    phone: "081234567891",
+    address: "Jl. Derwati No. 45, RT 02 / RW 03",
+    rw: "03",
+    occupation: "Pelaku UMKM Kuliner",
+    submittedAt: "22 Mei 2026, 09.30 WIB",
+    status: "Menunggu"
+  },
+  {
+    id: "sub-102",
+    fullName: "Siti Maryam",
+    nik: "3273185507920005",
+    phone: "085721345678",
+    address: "Gang Masjid Al-Hikmah, RT 01 / RW 05",
+    rw: "05",
+    occupation: "Ibu Rumah Tangga",
+    submittedAt: "20 Mei 2026, 14.15 WIB",
+    status: "Disetujui"
+  }
+];
+
+export const MESSAGE_SUBMISSIONS: import('../types').MessageSubmission[] = [
+  {
+    id: "msg-201",
+    name: "Budi Santoso",
+    phone: "081322114455",
+    subject: "Kemitraan UMKM Sembako",
+    message: "Saya pemilik warung kelontong di RW 04, ingin menanyakan syarat kulakan beras Merah Putih dalam jumlah besar untuk dijual kembali.",
+    submittedAt: "23 Mei 2026, 10.05 WIB",
+    status: "Baru"
+  },
+  {
+    id: "msg-202",
+    name: "Dewi Kartika",
+    phone: "087899001122",
+    subject: "Konsultasi Pinjaman Modal",
+    message: "Mohon informasi jam pelayanan kantor untuk konsultasi pengajuan simpan pinjam syariah modal usaha katering.",
+    submittedAt: "21 Mei 2026, 16.40 WIB",
+    status: "Dibalas"
   }
 ];

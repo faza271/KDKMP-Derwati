@@ -15,8 +15,11 @@ import { CallToAction } from './components/CallToAction';
 import { Footer } from './components/Footer';
 import { FloatingControls } from './components/FloatingControls';
 import { Modals } from './components/Modals';
+import { WhatsAppModal } from './components/WhatsAppModal';
+import { AdminModal } from './components/AdminModal';
 
-import { Product, Article, PotentialItem, CartItem } from './types';
+import { Product, Article, PotentialItem, CartItem, WhatsAppContact, MemberSubmission, MessageSubmission } from './types';
+import { WHATSAPP_CONTACTS, PRODUCTS, MEMBER_SUBMISSIONS, MESSAGE_SUBMISSIONS } from './data/mockData';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(false);
@@ -33,6 +36,17 @@ export default function App() {
   // Search & Register Modal states
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [registerModalOpen, setRegisterModalOpen] = useState<boolean>(false);
+
+  // Admin & WhatsApp Modal states
+  const [whatsAppModalOpen, setWhatsAppModalOpen] = useState<boolean>(false);
+  const [adminModalOpen, setAdminModalOpen] = useState<boolean>(false);
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState<boolean>(false);
+
+  // Dynamic Managed State for Admin Panel
+  const [whatsappContacts, setWhatsappContacts] = useState<WhatsAppContact[]>(WHATSAPP_CONTACTS);
+  const [productList, setProductList] = useState<Product[]>(PRODUCTS);
+  const [memberSubmissions, setMemberSubmissions] = useState<MemberSubmission[]>(MEMBER_SUBMISSIONS);
+  const [messageSubmissions, setMessageSubmissions] = useState<MessageSubmission[]>(MESSAGE_SUBMISSIONS);
 
   // Apply dark mode class to HTML root
   useEffect(() => {
@@ -74,6 +88,26 @@ export default function App() {
     setCart((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
+  // Submission Handlers
+  const handleNewMemberSubmission = (sub: { fullName: string; nik: string; phone: string; address: string; rw: string; occupation: string }) => {
+    const newSub: MemberSubmission = {
+      id: `sub-${Date.now()}`,
+      ...sub,
+      submittedAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      status: 'Menunggu'
+    };
+    setMemberSubmissions(prev => [newSub, ...prev]);
+  };
+
+  const handleNewMessage = (msg: { name: string; phone: string; subject: string; message: string; submittedAt: string }) => {
+    const newSubmission: MessageSubmission = {
+      id: `msg-${Date.now()}`,
+      ...msg,
+      status: 'Baru'
+    };
+    setMessageSubmissions(prev => [newSubmission, ...prev]);
+  };
+
   const totalCartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
@@ -87,6 +121,9 @@ export default function App() {
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenRegisterModal={() => setRegisterModalOpen(true)}
+        onOpenWhatsAppModal={() => setWhatsAppModalOpen(true)}
+        onOpenAdminModal={() => setAdminModalOpen(true)}
+        isAdminLoggedIn={isAdminLoggedIn}
       />
 
       {/* Main Sections */}
@@ -125,17 +162,25 @@ export default function App() {
         <FaqSection />
 
         {/* 11. Kontak & Lokasi */}
-        <KontakSection />
+        <KontakSection 
+          whatsappContacts={whatsappContacts}
+          onNewMessageSubmission={handleNewMessage}
+        />
 
         {/* Call To Action */}
         <CallToAction onOpenRegisterModal={() => setRegisterModalOpen(true)} />
       </main>
 
       {/* 12. Footer */}
-      <Footer />
+      <Footer 
+        onOpenAdminModal={() => setAdminModalOpen(true)}
+        onOpenWhatsAppModal={() => setWhatsAppModalOpen(true)}
+      />
 
       {/* Floating Controls (WA Chat, Back to top, AI Assistant) */}
-      <FloatingControls />
+      <FloatingControls 
+        onOpenWhatsAppModal={() => setWhatsAppModalOpen(true)}
+      />
 
       {/* Interactive Modals & Drawers */}
       <Modals
@@ -155,6 +200,30 @@ export default function App() {
         registerModalOpen={registerModalOpen}
         onCloseRegisterModal={() => setRegisterModalOpen(false)}
         onAddToCart={handleAddToCart}
+        onNewMemberSubmission={handleNewMemberSubmission}
+      />
+
+      {/* Dedicated WhatsApp Contact Modal */}
+      <WhatsAppModal 
+        isOpen={whatsAppModalOpen}
+        onClose={() => setWhatsAppModalOpen(false)}
+        contacts={whatsappContacts}
+      />
+
+      {/* Admin Dashboard & Login Modal */}
+      <AdminModal
+        isOpen={adminModalOpen}
+        onClose={() => setAdminModalOpen(false)}
+        isAdminLoggedIn={isAdminLoggedIn}
+        setIsAdminLoggedIn={setIsAdminLoggedIn}
+        whatsappContacts={whatsappContacts}
+        setWhatsappContacts={setWhatsappContacts}
+        productList={productList}
+        setProductList={setProductList}
+        memberSubmissions={memberSubmissions}
+        setMemberSubmissions={setMemberSubmissions}
+        messageSubmissions={messageSubmissions}
+        setMessageSubmissions={setMessageSubmissions}
       />
 
     </div>
