@@ -1,0 +1,6 @@
+{
+  "name": "Koperasi Merah Putih Derwati",
+  "description": "Microsite Resmi Koperasi Desa/Kelurahan Merah Putih Derwati - Kelurahan Derwati, Kecamatan Rancasari, Kota Bandung",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
